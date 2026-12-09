@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOYO INN — A Quiet House in the Red Valley</title>
+<meta name="description" content="KOYO INN is a small mountain inn imagined in ink and maple: tatami rooms, a garden that turns red each autumn, and evenings that ask nothing of you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7; --paper2:#efe8d8; --ink:#1c1915; --ink-soft:#4a443b;
+    --vermillion:#b3371e; --vermillion-deep:#8f2a14; --line:#d8cfbc; --card:#fbf8f1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7;
+    background-image:radial-gradient(rgba(28,25,21,.035) 1px,transparent 1px);background-size:22px 22px}
+  h1,h2,h3,.brand{font-family:'Cormorant Garamond','Zen Old Mincho',Georgia,serif;font-weight:600;letter-spacing:.02em}
+  a{color:var(--vermillion-deep)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-size:26px;letter-spacing:.28em;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--vermillion)}
+  .nav nav a{margin-left:26px;text-decoration:none;color:var(--ink-soft);font-size:15px;letter-spacing:.08em}
+  .nav nav a:hover{color:var(--vermillion)}
+  @media(max-width:640px){.nav nav a{margin-left:14px;font-size:13px}}
+  /* hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+    background:linear-gradient(rgba(246,241,231,.55),rgba(246,241,231,.78)),url('https://images.pexels.com/photos/5220057/pexels-photo-5220057.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat}
+  #leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;padding:90px 24px;max-width:760px}
+  .seal{display:inline-block;border:2px solid var(--vermillion);color:var(--vermillion);border-radius:6px;
+    padding:6px 10px;font-size:15px;letter-spacing:.35em;margin-bottom:26px;background:rgba(246,241,231,.75)}
+  .hero h1{font-size:clamp(44px,7.5vw,84px);line-height:1.08}
+  .hero h1 em{font-style:italic;color:var(--vermillion-deep)}
+  .hero p{margin:24px auto 34px;max-width:560px;font-size:19px;color:var(--ink-soft);font-style:italic}
+  .btn{display:inline-block;background:var(--vermillion);color:#fff;text-decoration:none;padding:13px 34px;
+    font-size:16px;letter-spacing:.1em;border-radius:2px}
+  .btn:hover{background:var(--vermillion-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:10px}
+  .btn.ghost:hover{border-color:var(--vermillion);color:var(--vermillion)}
+  /* sections */
+  section{padding:84px 0}
+  .kicker{text-align:center;color:var(--vermillion);letter-spacing:.4em;font-size:13px;text-transform:uppercase;margin-bottom:12px}
+  h2.title{text-align:center;font-size:clamp(32px,4.5vw,46px);margin-bottom:16px}
+  .rule{width:64px;height:2px;background:var(--vermillion);margin:0 auto 34px}
+  .lead{max-width:680px;margin:0 auto;text-align:center;color:var(--ink-soft);font-size:18px}
+  .brush{height:26px;text-align:center;color:var(--ink);opacity:.55;font-size:22px;letter-spacing:1.2em;padding-left:1.2em}
+  /* rooms */
+  .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;margin-top:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .card img{width:100%;height:230px;object-fit:cover;display:block;filter:saturate(.92)}
+  .card .body{padding:24px}
+  .card h3{font-size:26px;margin-bottom:6px}
+  .card p{color:var(--ink-soft);font-size:16px}
+  .card .meta{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+  .price{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;color:var(--vermillion-deep)}
+  .per{font-size:13px;color:var(--ink-soft)}
+  /* seasons */
+  .seasons{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .season{border-left:3px solid var(--vermillion);padding:6px 0 6px 18px}
+  .season h3{font-size:24px;margin-bottom:6px}
+  .season p{color:var(--ink-soft);font-size:16px}
+  .season .when{color:var(--vermillion-deep);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  /* visit */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  @media(max-width:760px){.visit{grid-template-columns:1fr}}
+  .visit h3{font-size:26px;margin-bottom:10px}
+  .visit p,.visit li{color:var(--ink-soft);font-size:17px}
+  .visit ul{list-style:none}
+  .visit li{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .visit li b{color:var(--ink);font-weight:600}
+  .note{background:var(--card);border:1px solid var(--line);padding:26px;border-radius:4px}
+  footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;color:var(--ink-soft);font-size:15px}
+  footer .brand{font-size:20px}
+  .credit{margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">KOYO<span>·</span>INN</a>
+    <nav>
+      <a href="#welcome">Welcome</a><a href="#rooms">Rooms</a><a href="#seasons">Seasons</a><a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <canvas id="leaves"></canvas>
+  <div class="hero-inner">
+    <div class="seal">紅葉の宿</div>
+    <h1>Come when the valley<br>turns <em>red</em>.</h1>
+    <p>High in a quiet fold of the mountains, our small house keeps the old rhythm of the seasons — tatami underfoot, steam on the water, and maple leaves arriving at the door like unhurried guests.</p>
+    <a class="btn" href="#rooms">See the rooms</a><a class="btn ghost" href="#visit">Plan a visit</a>
+  </div>
+</div>
+
+<section id="welcome">
+  <div class="wrap">
+    <div class="kicker">Welcome</div>
+    <h2 class="title">A house drawn in ink, kept in quiet</h2>
+    <div class="rule"></div>
+    <p class="lead">Koyo Inn is a concept for a small mountain inn in the spirit of sumi-e: a few dark strokes, a great deal of empty space, and one true colour. Days here are deliberately unfilled. Tea is poured slowly. The garden does the talking. In autumn the maples above the roof turn vermillion, and for a few short weeks the whole valley seems to breathe in red.</p>
+    <div class="brush" aria-hidden="true">〜〜〜</div>
+    <p class="lead">There is no programme and nothing to keep up with — only a warm room, a deep bath, and dinner when the light goes.</p>
+  </div>
+</section>
+
+<section id="rooms" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker">Stay</div>
+    <h2 class="title">Three rooms, three kinds of silence</h2>
+    <div class="rule"></div>
+    <div class="rooms">
+
+      <article class="card">
+        <img src="https://images.pexels.com/photos/5472597/pexels-photo-5472597.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Dark cedar and tatami interior with a hanging scroll, by Ryutaro Tsukata on Pexels" loading="lazy">
+        <div class="body">
+          <h3>The Scroll Room</h3>
+          <p>Cedar walls, deep tatami, and a single hanging scroll in the alcove. The garden shows green through the shoji for most of the year — and red, briefly, in November.</p>
+          <div class="meta"><span class="price">¥21,000</span><span class="per">per night · sleeps 2 · dinner &amp; breakfast included</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.pexels.com/photos/2187965/pexels-photo-2187965.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Traditional hearth room with sunlight streaming through high windows, by Evgeny Tchebotarev on Pexels" loading="lazy">
+        <div class="body">
+          <h3>The Hearth Room</h3>
+          <p>Our oldest room, built around a sunken irori hearth. Morning light falls through the high windows in long shafts, and the kettle is never far from singing.</p>
+          <div class="meta"><span class="price">¥26,000</span><span class="per">per night · sleeps 3 · dinner &amp; breakfast included</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.pexels.com/photos/271649/pexels-photo-271649.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Bright, minimal tatami room with shoji doors, via Pixabay on Pexels" loading="lazy">
+        <div class="body">
+          <h3>The Shoji Room</h3>
+          <p>The lightest room in the house — pale walls, fresh tatami, and paper doors that hold the daylight a moment longer than glass ever could. Best for slow mornings.</p>
+          <div class="meta"><span class="price">¥17,000</span><span class="per">per night · sleeps 2 · breakfast included</span></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="lead" style="margin-top:28px;font-size:15px">Rates above are the inn's listed concept rates for this fictional house. Photos: Pexels (Ryutaro Tsukata, Evgeny Tchebotarev, Pixabay).</p>
+  </div>
+</section>
+
+<section class="seasons" id="seasons">
+  <div class="wrap">
+    <div class="kicker">Through the year</div>
+    <h2 class="title">Seasonal experiences</h2>
+    <div class="rule"></div>
+    <div class="grid4">
+      <div class="season"><div class="when">Autumn</div><h3>Maple evenings</h3><p>Walk the lantern-lit path below the house as the maples turn, then take the open-air bath while leaves land, one by one, on the warm water.</p></div>
+      <div class="season"><div class="when">Winter</div><h3>Snow &amp; hearth</h3><p>Grilled river fish and hot sake by the irori fire while snow settles on the roof beams. The valley goes quiet enough to hear the river freeze.</p></div>
+      <div class="season"><div class="when">Spring</div><h3>First green tea</h3><p>New tea, mountain vegetables, and the garden shaking off winter. Shoji open all day; the house smells of cedar and rain.</p></div>
+      <div class="season"><div class="when">Summer</div><h3>River cool</h3><p>Cold noodles at noon, a shaded veranda, and dips in the clear stream below the inn. Evenings belong to fireflies and a slow second bath.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="kicker">Visit</div>
+    <h2 class="title">Booking &amp; finding the house</h2>
+    <div class="rule"></div>
+    <div class="visit">
+      <div>
+        <h3>Good to know</h3>
+        <ul>
+          <li><b>Check-in</b> — from 3:00 pm · <b>Check-out</b> — until 10:00 am</li>
+          <li><b>Dinner</b> — served at 6:00 pm in the hearth room; tell us about allergies when you write</li>
+          <li><b>Baths</b> — indoor cedar bath and one open-air bath, reserved in turns for each party</li>
+          <li><b>Getting here</b> — last bus from the valley station stops at the shrine gate; from there it is a ten-minute walk uphill under the maples</li>
+          <li><b>Quiet hours</b> — the house settles at 10:00 pm, by design</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>Write to stay</h3>
+        <p>Koyo Inn is a fictional concept house, so there is no real booking desk — but if this page made you breathe a little slower, it has done its work. For the person who built it, and the other small tools and sites he makes, visit his portfolio below.</p>
+        <p style="margin-top:16px"><a class="btn" href="https://salmankhanllc.github.io/salman-khan-portfolio/">Visit the builder's portfolio</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">KOYO<span style="color:var(--vermillion)">·</span>INN</div>
+    <p>A concept inn, imagined in ink and maple. English only, like the quiet here.</p>
+    <p class="credit">Built by Salman Khan · Peshawar, Pakistan · <a href="https://salmankhanllc.github.io/salman-khan-portfolio/">Portfolio</a></p>
+    <p style="margin-top:8px;font-size:13px">Room photography via Pexels — free to use. Koyo Inn is a design concept; it is not a real business.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('leaves'),x=c.getContext('2d'),W,H,leaves=[];
+  var COLS=['rgba(179,55,30,','rgba(198,84,32,','rgba(160,44,24,','rgba(214,120,52,'];
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  size();addEventListener('resize',size);
+  function leaf(){
+    return{x:Math.random()*W,y:-30-Math.random()*H*.5,s:7+Math.random()*11,
+      vy:.35+Math.random()*.55,ph:Math.random()*6.28,ps:.008+Math.random()*.015,
+      rot:Math.random()*6.28,vr:(Math.random()-.5)*.012,
+      col:COLS[Math.random()*COLS.length|0],a:.55+Math.random()*.4};
+  }
+  for(var i=0;i<34;i++){var l=leaf();l.y=Math.random()*H;leaves.push(l);}
+  function draw(l){
+    x.save();x.translate(l.x+Math.sin(l.ph)*22,l.y);x.rotate(l.rot);
+    var s=l.s;x.globalAlpha=l.a;x.fillStyle=l.col+'1)';
+    x.beginPath();
+    // simple five-lobed maple silhouette
+    x.moveTo(0,-s);
+    x.bezierCurveTo(s*.28,-s*.55,s*.85,-s*.6,s*.62,-s*.08);
+    x.bezierCurveTo(s*1.0,s*.08,s*.55,s*.28,s*.6,s*.62);
+    x.bezierCurveTo(s*.3,s*.5,s*.16,s*.72,s*.1,s*1.0);
+    x.lineTo(-s*.1,s*1.0);
+    x.bezierCurveTo(-s*.16,s*.72,-s*.3,s*.5,-s*.6,s*.62);
+    x.bezierCurveTo(-s*.55,s*.28,-s*1.0,s*.08,-s*.62,-s*.08);
+    x.bezierCurveTo(-s*.85,-s*.6,-s*.28,-s*.55,0,-s);
+    x.fill();x.restore();
+  }
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<leaves.length;i++){var l=leaves[i];
+      l.y+=l.vy;l.ph+=l.ps;l.rot+=l.vr;
+      if(l.y>H+40){leaves[i]=leaf();}
+      draw(l);}
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
